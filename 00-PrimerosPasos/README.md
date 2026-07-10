@@ -26,7 +26,7 @@ Acá vas a encontrar todo lo que necesitas para arrancar el Curso de Preparació
 
 <iframe src="https://player.vimeo.com/video/638636752" width="640" height="360" frameborder="0" allow="autoplay; fullscreen" allowfullscreen></iframe> 
 
-> **Importante**: Github cambió el método de autenticación, ahora es por PAT (Personal Access Token), para crearlo pueden seguir este [link](https://docs.github.com/es/authentication/keeping-your-account-and-data-secure/creating-a-personal-access-token). Pueden elegir expiration infinita para hacerlo una sóla vez.
+> **Importante**: GitHub cambió el método de autenticación, ahora es por PAT (Personal Access Token). Para crearlo pueden seguir este [link](https://docs.github.com/es/authentication/keeping-your-account-and-data-secure/managing-your-personal-access-tokens). Usen un token de acceso específico con los permisos mínimos y una fecha de expiración corta. Nunca incluyan el token en la URL del repositorio ni lo guarden en archivos versionados.
 
 Link al repositorio de github: [repo](https://github.com/atralice/Curso.Prep.Henry/)https://github.com/atralice/Curso.Prep.Henry/
 
