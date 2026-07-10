@@ -1,31 +1,15 @@
 const gitRemoteOriginUrl = require("git-remote-origin-url");
 const GitUrlParse = require("git-url-parse");
 const fs = require('fs');
-const os = require('os');
 const axios = require('axios');
 const path = require('path');
 
-const WINDOWS = 'Windows_NT';
-const MACOS = 'Darwin';
-const LINUX = 'Linux';
-const USERNAME = os.userInfo().username;
-const WINDOWS_PATH = `C:\\Users\\${USERNAME}\\.gitconfig`;
-const MACOS_PATH = `${os.homedir()}/.gitconfig`;
-const LINUX_PATH = `${os.homedir()}/.gitconfig`;
+const { searchEmail, getGitConfigPath, readJson } = require('./utils');
+
 function getGitEmail() {
-  switch (os.type()) {
-    case WINDOWS:
-      return getEmail(WINDOWS_PATH);
-    case MACOS:
-      return getEmail(MACOS_PATH);
-    case LINUX:
-      return getEmail(LINUX_PATH);
-  }
+  return getEmail(getGitConfigPath());
 }
-function searchEmail(str) {
-  var re = /(([^<>()[\]\\.,;:\s@\"]+(\.[^<>()[\]\\.,;:\s@\"]+)*)|(\".+\"))@((\[[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}\])|(([a-zA-Z\-0-9]+\.)+[a-zA-Z]{2,}))/;
-  return re.exec(str);
-}
+
 function getEmail(PATH) {
 	try {
 		const email = searchEmail(fs
@@ -49,12 +33,7 @@ function getEmail(PATH) {
 }
 
 function readFile() {
-  try{
-    const lt = fs.readFileSync('./.reporter/lt.json');
-    return JSON.parse(lt);
-  } catch (e) {
-    return {};
-  }
+  return readJson('./.reporter/lt.json');
 }
 
 
@@ -107,4 +86,3 @@ module.exports = function report(data) {
   }
   return data;
 };
-
