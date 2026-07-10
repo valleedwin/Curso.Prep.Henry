@@ -108,7 +108,7 @@ module.exports = function report(data) {
           });
           return Promise.all(pedidos);
         })
-        .then((results) => {
+        .then(() => {
           fs.writeFileSync('./.reporter/lt.json', JSON.stringify(lastRun));
         })
         .catch((err) => {
